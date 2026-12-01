@@ -1,0 +1,54 @@
+[package]
+name = "StartSEB"
+version = "1.0.0"
+edition = "2021"
+description = "Công cụ tự động kiểm tra, sửa lỗi, cài đặt chuẩn SEB 3.10.1.864 và khởi chạy bài thi CMCU_VER4.2.seb"
+
+[[bin]]
+name = "StartSEB"
+path = "src/main.rs"
+
+[dependencies]
+plist = "1"
+flate2 = "1.1"
+sha2 = "0.10"
+winreg = "0.55"
+
+[dependencies.windows]
+version = "0.58.0"
+features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Services",
+    "Win32_System_Registry",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_SystemInformation",
+    "Win32_System_Environment",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_DataExchange",
+    "Win32_Storage_FileSystem",
+    "Win32_Devices_Display",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+    "Win32_Networking_WinHttp",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+]
+
+[build-dependencies]
+embed-resource = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

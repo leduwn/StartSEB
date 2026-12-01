@@ -1,0 +1,9 @@
+/target
+/StartSEB_Logs
+/StartSEB_Diagnose.txt
+/StartSEB.exe
+/StartSEB.zip
+/Huong_dan_SEB_CMCU_V1.pdf
+/SEB_VER4.2/
+*.pdb
+*.log
